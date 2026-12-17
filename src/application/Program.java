@@ -29,12 +29,19 @@ public class Program {
         for (Seller obj : list) {
             System.out.println(obj);
         }
-        
+
         System.out.println("\n=== Test 4 : Seller insert ===");
         Seller newSeller = new Seller(null, "Greg", "greg@gmail.com", new Date(), 4000.0, department);
         sellerDao.insert(newSeller);
         System.out.println("New seller inserted, seller ID: " + newSeller.getId());
+
+        System.out.println("\n=== Test 5 : Seller update ===");
+        seller = sellerDao.findById(1);
+        seller.setName("Martha Wayne");
+        sellerDao.update(seller);
+        System.out.println("Seller updated, seller ID: " + seller.getId());
+
     }
 
-    
+
 }
